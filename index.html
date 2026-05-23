@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeSYN — Bespoke Cinematic Video Editing</title>
+    <meta name="description" content="LuxeSYN is a premium cinematic video editing studio delivering bespoke post-production for creators who demand excellence.">
+
+    <!-- Google Fonts: Playfair Display (headings) + Raleway (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           RESET & CSS VARIABLES
+        ============================================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black:        #080808;
+            --dark:         #0d0d0d;
+            --darker:       #0a0a0a;
+            --card-bg:      #131313;
+            --card-bg-alt:  #111111;
+
+            /* Gold palette — muted and classy, not garish */
+            --gold:         #c8a84b;
+            --gold-light:   #dbbe6a;
+            --gold-dim:     #a0843a;
+            --gold-dark:    #7a6228;
+
+            --text:         #dcdcdc;
+            --text-muted:   #808080;
+            --text-dim:     #484848;
+
+            --border:       #1c1c1c;
+            --border-gold:  rgba(200, 168, 75, 0.22);
+            --glow-gold:    rgba(200, 168, 75, 0.10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--text);
+            font-family: 'Raleway', sans-serif;
+            font-weight: 400;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================================
+           TYPOGRAPHY HELPERS
+        ============================================================ */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            margin-bottom: 1.1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            color: var(--text);
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-body {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.85;
+            max-width: 520px;
+        }
+
+        /* ============================================================
+           LAYOUT
+        ============================================================ */
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 110px 0;
+        }
+
+        /* thin horizontal rule using gold gradient */
+        .rule {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent 0%, var(--border-gold) 50%, transparent 100%);
+        }
+
+        /* ============================================================
+           NAVIGATION
+        ============================================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            padding: 1.4rem 0;
+            /* frosted glass over dark bg */
+            background: rgba(8, 8, 8, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.8rem;
+        }
+
+        .nav-links a {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ============================================================
+           BUTTONS
+        ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2.2rem;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.70rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        /* Solid gold — primary CTA */
+        .btn-gold {
+            background: var(--gold);
+            color: #080808;
+            /* subtle inset highlight + depth shadow */
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                0 4px 22px rgba(200, 168, 75, 0.18),
+                0 2px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+        }
+
+        /* Outlined ghost — secondary CTA */
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold-dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        /* ============================================================
+           HERO SECTION
+        ============================================================ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 120px 2rem 80px;
+            /* warm radial glow toward top-center */
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, #1c1508 0%, transparent 65%),
+                var(--black);
+        }
+
+        /* very subtle film-grain overlay via SVG data URI */
+        #hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* cinematic letterbox bars */
+        #hero::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 6px;
+            background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.42em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4.5rem, 14vw, 10rem);
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.06em;
+            line-height: 1;
+            margin-bottom: 0;
+            /* depth: very faint text-shadow, no glow */
+            text-shadow:
+                0 1px 0 rgba(0, 0, 0, 0.8),
+                0 2px 40px rgba(200, 168, 75, 0.12);
+        }
+
+        /* thin horizontal rule under the wordmark */
+        .hero-divider {
+            width: 56px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 1.8rem auto 1.8rem;
+        }
+
+        .hero-tagline {
+            font-family: 'Raleway', sans-serif;
+            font-size: clamp(0.78rem, 1.8vw, 1rem);
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 3rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================================
+           ABOUT SECTION
+        ============================================================ */
+        #about {
+            background: var(--dark);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        /* Four stat boxes */
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            padding: 1.6rem 1.4rem;
+            border: 1px solid var(--border-gold);
+            background: rgba(200, 168, 75, 0.025);
+            /* 3D card depth */
+            box-shadow:
+                0 6px 28px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(200, 168, 75, 0.06);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.35rem;
+        }
+
+        .stat-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.20em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Feature list items */
+        .about-features {
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        .about-feature {
+            display: flex;
+            gap: 1.3rem;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border: 1px solid var(--border-gold);
+            background: rgba(200, 168, 75, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* icon box subtle depth */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-icon svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--gold-dim);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .feature-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.75;
+        }
+
+        /* ============================================================
+           PRICING SECTION
+        ============================================================ */
+        #pricing {
+            background: var(--black);
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 4.5rem;
+        }
+
+        .pricing-header .section-body {
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.4rem;
+            align-items: start;
+        }
+
+        /* Base card */
+        .p-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2.4rem 1.8rem;
+            position: relative;
+            /* 3D depth: dark shadow below, faint highlight on top edge */
+            box-shadow:
+                0 10px 40px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.025),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        /* Featured "Growth" card — elevated */
+        .p-card.featured {
+            border-color: var(--border-gold);
+            background: linear-gradient(160deg, #161410 0%, #111111 100%);
+            box-shadow:
+                0 16px 56px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(200, 168, 75, 0.08),
+                inset 0 1px 0 rgba(200, 168, 75, 0.10);
+        }
+
+        /* Yearly card — slightly warmer */
+        .p-card.yearly {
+            border-color: rgba(200, 168, 75, 0.14);
+            background: linear-gradient(160deg, #121008 0%, #0e0e0e 100%);
+        }
+
+        /* "Most Popular" badge */
+        .p-badge {
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: #080808;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            padding: 0.28rem 1.1rem;
+            white-space: nowrap;
+        }
+
+        .p-plan-num {
+            font-size: 0.60rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .p-plan-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            color: var(--text);
+            margin-bottom: 1.6rem;
+        }
+
+        .featured .p-plan-name {
+            color: var(--gold-light);
+        }
+
+        .p-price-block {
+            padding-bottom: 1.6rem;
+            margin-bottom: 1.6rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .featured .p-price-block {
+            border-color: var(--border-gold);
+        }
+
+        .p-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.65rem;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .featured .p-price {
+            color: var(--gold);
+        }
+
+        .yearly .p-price {
+            color: var(--gold-light);
+        }
+
+        .p-period {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.10em;
+            margin-top: 0.35rem;
+        }
+
+        /* "Save X" tag on yearly card */
+        .p-save-tag {
+            display: inline-block;
+            margin-top: 0.6rem;
+            font-size: 0.60rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold-dim);
+            background: rgba(200, 168, 75, 0.07);
+            border: 1px solid rgba(200, 168, 75, 0.18);
+            padding: 0.22rem 0.65rem;
+        }
+
+        /* Feature list inside cards */
+        .p-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.80rem;
+            margin-bottom: 2rem;
+        }
+
+        .p-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .p-features li::before {
+            content: '—';
+            color: var(--gold-dark);
+            font-size: 0.70rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .featured .p-features li {
+            color: #aaaaaa;
+        }
+
+        /* Plan CTA buttons */
+        .p-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 0.88rem 1rem;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        /* default: thin border, dim */
+        .p-btn-ghost {
+            background: transparent;
+            color: var(--gold-dark);
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .p-btn-ghost:hover {
+            border-color: var(--gold-dark);
+            color: var(--gold);
+        }
+
+        /* featured: solid gold */
+        .p-btn-solid {
+            background: var(--gold);
+            color: #080808;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                0 4px 22px rgba(200, 168, 75, 0.22),
+                0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .p-btn-solid:hover {
+            background: var(--gold-light);
+        }
+
+        /* yearly: outlined gold */
+        .p-btn-outline-gold {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .p-btn-outline-gold:hover {
+            background: rgba(200, 168, 75, 0.05);
+            border-color: var(--gold-dim);
+        }
+
+        /* ============================================================
+           CONTACT SECTION
+        ============================================================ */
+        #contact {
+            background: var(--dark);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 2.8rem;
+        }
+
+        /* Each contact row */
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.15rem 1.4rem;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.01);
+            text-decoration: none;
+            /* card depth */
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.2s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--border-gold);
+        }
+
+        .c-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border: 1px solid var(--border-gold);
+            background: rgba(200, 168, 75, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .c-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .c-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            font-weight: 700;
+            margin-bottom: 0.18rem;
+        }
+
+        .c-value {
+            font-size: 0.88rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        /* Right: CTA card */
+        .contact-cta-card {
+            padding: 3rem 2.5rem;
+            border: 1px solid var(--border-gold);
+            background: linear-gradient(150deg, #151210 0%, #0c0c0c 100%);
+            text-align: center;
+            /* elevated depth */
+            box-shadow:
+                0 16px 56px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(200, 168, 75, 0.08);
+        }
+
+        .cta-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--text);
+            line-height: 1.25;
+            margin: 0.6rem 0 1rem;
+        }
+
+        .cta-card-body {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 2.2rem;
+        }
+
+        .cta-wa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 2.4rem;
+            background: var(--gold);
+            color: #080808;
+            text-decoration: none;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.70rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                0 4px 24px rgba(200, 168, 75, 0.22),
+                0 2px 8px rgba(0, 0, 0, 0.45);
+            transition: background 0.2s;
+        }
+
+        .cta-wa-btn:hover {
+            background: var(--gold-light);
+        }
+
+        .cta-wa-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        footer {
+            background: #050505;
+            padding: 2.8rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.4rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--gold-dark);
+            letter-spacing: 0.10em;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .footer-nav a {
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .footer-nav a:hover {
+            color: var(--gold-dark);
+        }
+
+        .footer-copy {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 0.06em;
+        }
+
+        /* ============================================================
+           RESPONSIVE — TABLET (≤ 1024px)
+        ============================================================ */
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 720px;
+                margin: 0 auto;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+        }
+
+        /* ============================================================
+           RESPONSIVE — MOBILE (≤ 640px)
+        ============================================================ */
+        @media (max-width: 640px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .container {
+                padding: 0 1.2rem;
+            }
+
+            /* hide nav links on mobile */
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: clamp(3.2rem, 18vw, 5rem);
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 380px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================================================
+         NAVIGATION
+    ================================================================ -->
+    <nav>
+        <div class="container">
+            <div class="nav-inner">
+                <a href="#hero" class="nav-logo">LuxeSYN</a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ================================================================
+         HERO
+    ================================================================ -->
+    <section id="hero">
+        <div class="hero-content">
+            <p class="hero-eyebrow">Premium Post-Production Studio</p>
+            <h1 class="hero-title">LuxeSYN</h1>
+            <div class="hero-divider"></div>
+            <p class="hero-tagline">Bespoke Cinematic Video Editing</p>
+            <div class="hero-buttons">
+                <a href="#pricing" class="btn btn-gold">View Pricing</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================
+         ABOUT
+    ================================================================ -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+
+                <!-- Left column: headline + stats -->
+                <div>
+                    <span class="section-label">About LuxeSYN</span>
+                    <h2 class="section-title">Crafting Stories<br>Frame by Frame</h2>
+                    <p class="section-body">
+                        LuxeSYN is a bespoke cinematic editing studio built for creators who refuse to settle for ordinary. We bring precision, artistry, and a trained cinematic eye to every project — from a single reel to a full content pipeline.
+                    </p>
+
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <div class="stat-number">200+</div>
+                            <div class="stat-label">Projects Delivered</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">24h</div>
+                            <div class="stat-label">Express Delivery</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Satisfaction Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right column: feature list -->
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="feature-icon">
+                            <!-- Layers icon -->
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="feature-title">Cinematic Colour Grading</div>
+                            <p class="feature-desc">Film-inspired colour science applied frame by frame — giving your content a distinct, premium visual identity that stands out.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature">
+                        <div class="feature-icon">
+                            <!-- Clock icon -->
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div>
+                            <div class="feature-title">Fast, Reliable Turnarounds</div>
+                            <p class="feature-desc">We operate on editorial-grade schedules — polished deliverables within 24–72 hours, so your pipeline never stalls.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature">
+                        <div class="feature-icon">
+                            <!-- User-check icon -->
+                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                        </div>
+                        <div>
+                            <div class="feature-title">Dedicated Editor, Your Brand</div>
+                            <p class="feature-desc">Growth and above plans pair you with a dedicated editor who understands your brand voice — no briefing from scratch each time.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-feature">
+                        <div class="feature-icon">
+                            <!-- Film icon -->
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                        </div>
+                        <div>
+                            <div class="feature-title">Long-form & Short-form Mastery</div>
+                            <p class="feature-desc">YouTube documentaries, Reels, TikToks — we handle every format with equal care and the same commitment to quality.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="rule"></div>
+
+
+    <!-- ================================================================
+         PRICING
+    ================================================================ -->
+    <section id="pricing">
+        <div class="container">
+
+            <div class="pricing-header">
+                <span class="section-label">Investment Plans</span>
+                <h2 class="section-title">Transparent Pricing,<br>Exceptional Value</h2>
+                <p class="section-body">Every plan delivers maximum creative output. No hidden fees, no surprises — just results.</p>
+            </div>
+
+            <div class="pricing-grid">
+
+                <!-- ── PLAN 01: STARTER ── -->
+                <div class="p-card">
+                    <p class="p-plan-num">Plan 01</p>
+                    <h3 class="p-plan-name">Starter</h3>
+
+                    <div class="p-price-block">
+                        <div class="p-price">$399</div>
+                        <div class="p-period">per month</div>
+                    </div>
+
+                    <ul class="p-features">
+                        <li>4 Long-form Videos + 8 Shorts</li>
+                        <li>4 Free Custom Thumbnails</li>
+                        <li>72-Hour Delivery</li>
+                        <li>2 Revisions per Video</li>
+                    </ul>
+
+                    <a href="https://wa.me/918971032261?text=Hi%20LuxeSYN%2C%20I'm%20interested%20in%20the%20Starter%20Plan%20(%24399%2Fmonth).%20Could%20you%20guide%20me%20on%20how%20to%20get%20started%3F"
+                       class="p-btn p-btn-ghost"
+                       target="_blank"
+                       rel="noopener noreferrer">Subscribe Now</a>
+                </div>
+
+                <!-- ── PLAN 02: GROWTH (FEATURED) ── -->
+                <div class="p-card featured">
+                    <div class="p-badge">Most Popular</div>
+
+                    <p class="p-plan-num">Plan 02</p>
+                    <h3 class="p-plan-name">Growth</h3>
+
+                    <div class="p-price-block">
+                        <div class="p-price">$699</div>
+                        <div class="p-period">per month</div>
+                    </div>
+
+                    <ul class="p-features">
+                        <li>8 Long-form Videos + 16 Shorts</li>
+                        <li>Unlimited Free Thumbnails</li>
+                        <li>48-Hour Delivery</li>
+                        <li>Unlimited Revisions</li>
+                        <li>Dedicated Editor Assigned</li>
+                    </ul>
+
+                    <a href="https://wa.me/918971032261?text=Hi%20LuxeSYN%2C%20I'm%20interested%20in%20the%20Growth%20Plan%20(%24699%2Fmonth).%20Could%20you%20guide%20me%20on%20how%20to%20get%20started%3F"
+                       class="p-btn p-btn-solid"
+                       target="_blank"
+                       rel="noopener noreferrer">Subscribe Now</a>
+                </div>
+
+                <!-- ── PLAN 03: PREMIUM ── -->
+                <div class="p-card">
+                    <p class="p-plan-num">Plan 03</p>
+                    <h3 class="p-plan-name">Premium</h3>
+
+                    <div class="p-price-block">
+                        <div class="p-price">$999</div>
+                        <div class="p-period">per month</div>
+                    </div>
+
+                    <ul class="p-features">
+                        <li>Unlimited Long-form + Shorts</li>
+                        <li>Unlimited Free Thumbnails</li>
+                        <li>24–36 Hour Delivery</li>
+                        <li>Unlimited Revisions</li>
+                        <li>Priority Support</li>
+                    </ul>
+
+                    <a href="https://wa.me/918971032261?text=Hi%20LuxeSYN%2C%20I'm%20interested%20in%20the%20Premium%20Plan%20(%24999%2Fmonth).%20Could%20you%20guide%20me%20on%20how%20to%20get%20started%3F"
+                       class="p-btn p-btn-ghost"
+                       target="_blank"
+                       rel="noopener noreferrer">Subscribe Now</a>
+                </div>
+
+                <!-- ── PLAN 04: YEARLY PREMIUM ── -->
+                <div class="p-card yearly">
+                    <p class="p-plan-num">Plan 04</p>
+                    <h3 class="p-plan-name">Yearly Premium</h3>
+
+                    <div class="p-price-block">
+                        <div class="p-price">$6,999</div>
+                        <div class="p-period">per year</div>
+                        <span class="p-save-tag">Save ~$2,989 vs monthly</span>
+                    </div>
+
+                    <ul class="p-features">
+                        <li>Unlimited Long-form + Shorts</li>
+                        <li>Unlimited Free Thumbnails</li>
+                        <li>Priority Express Delivery</li>
+                        <li>Unlimited Revisions</li>
+                        <li>1 Bonus Month Included</li>
+                    </ul>
+
+                    <a href="https://wa.me/918971032261?text=Hi%20LuxeSYN%2C%20I'm%20interested%20in%20the%20Yearly%20Premium%20Plan%20(%246%2C999%2Fyear).%20Could%20you%20guide%20me%20on%20how%20to%20get%20started%3F"
+                       class="p-btn p-btn-outline-gold"
+                       target="_blank"
+                       rel="noopener noreferrer">Subscribe Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="rule"></div>
+
+
+    <!-- ================================================================
+         CONTACT
+    ================================================================ -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+
+                <!-- Left: heading + contact rows -->
+                <div>
+                    <span class="section-label">Get In Touch</span>
+                    <h2 class="section-title">Let's Build<br>Something Remarkable</h2>
+                    <p class="section-body">
+                        Have a project in mind or want to discuss a custom arrangement? Reach out directly — we typically respond within a few hours.
+                    </p>
+
+                    <div class="contact-links">
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/918971032261?text=Hi%20LuxeSYN%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20you."
+                           class="contact-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <div class="c-icon">
+                                <!-- WhatsApp SVG logo -->
+                                <svg viewBox="0 0 24 24" fill="#c8a84b" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="c-label">WhatsApp</div>
+                                <div class="c-value">+91 8971032261</div>
+                            </div>
+                        </a>
+
+                        <!-- Email -->
+                        <a href="mailto:luxesyn07@gmail.com" class="contact-link">
+                            <div class="c-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#c8a84b" stroke-width="1.5">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="c-label">Email</div>
+                                <div class="c-value">luxesyn07@gmail.com</div>
+                            </div>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/luxe.syn_?igsh=aW50NHJyMTYwZ2du"
+                           class="contact-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <div class="c-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#c8a84b" stroke-width="1.5">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="c-label">Instagram</div>
+                                <div class="c-value">@luxe.syn_</div>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Right: CTA card -->
+                <div>
+                    <div class="contact-cta-card">
+                        <span class="section-label">Start Today</span>
+                        <h3 class="cta-card-title">Ready to Elevate<br>Your Content?</h3>
+                        <p class="cta-card-body">
+                            Message us on WhatsApp and we'll walk you through the right plan for your goals. Fast, personal, and completely no-pressure.
+                        </p>
+                        <a href="https://wa.me/918971032261?text=Hi%20LuxeSYN%2C%20I'd%20like%20to%20learn%20more%20about%20your%20video%20editing%20services."
+                           class="cta-wa-btn"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <!-- WhatsApp icon in dark (on gold bg) -->
+                            <svg viewBox="0 0 24 24" fill="#080808">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================
+         FOOTER
+    ================================================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">LuxeSYN</div>
+
+                <ul class="footer-nav">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <a href="https://www.instagram.com/luxe.syn_?igsh=aW50NHJyMTYwZ2du"
+                           target="_blank"
+                           rel="noopener noreferrer">Instagram</a>
+                    </li>
+                </ul>
+
+                <p class="footer-copy">&copy; 2026 LuxeSYN. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
